@@ -1,79 +1,93 @@
-# Shower Presentation Template [![Build Status](https://travis-ci.org/shower/shower.svg?branch=master)](https://travis-ci.org/shower/shower)
+# How can we test frontend in Phoenix?
 
-<img src="pictures/logo.png" width="250" alt="Shower logo">
+by Team Tortuga
 
-> Shower ['ʃəuə] noun. A person or thing that shows.
+## Slide 1 - How can we test frontend in Phoenix?
 
-1. Built on HTML, CSS and vanilla JavaScript
-2. Works in all modern browsers
-3. Themes are separated from engine
-4. Fully keyboard accessible
-5. Printable to PDF
+I'd like to show you a tool that can help us increase quality of frontend code.
 
-[See it in action](http://shwr.me/). Includes [Ribbon](https://github.com/shower/ribbon/) and [Material](https://github.com/shower/material/) themes, and [core](https://github.com/shower/core/) with plugins.
+## Slide 2 - The Problem
 
-Follow [@shower_me](https://twitter.com/shower_me) for support and updates, [file an issue](https://github.com/shower/shower/issues/new) if you have any.
+Let's open [this page](https://px-st3.telekom.de/kundencenter/vertrags-details-smh?c=VEIwMjcxNjU0MTU4). It's Smarthome Contract Details page and of course it has some frontend functionality inside. For simplicity let's take into account only "Meine Vertragsdaten" section of the accordion. From the first glance it looks pretty simple. But... the devil is in the details as always.
 
-## Quick Start
+We want to be sure that:
 
-1. Download and unzip [template archive](http://shwr.me/shower.zip)
-2. Open `index.html` and start creating your presentation
+-   When we click at section header - section body opens
+-   All data that came from REST response is shown (it's a React view inside section body)
+-   We show tooltips when mouse is over some of items
 
-## Deploy to Netlify
+That's a happy case. And what about error cases:
 
-By clicking the button below you can fork this repo and deploy it to Netlify.
+-   We should show a notification if we can't get data (i.e., request failed)
+-   We should show another notification if we got data but not all data
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/shower/shower)
+What about slow case, when we get the data, but not immediately:
 
-By doing this you would get a GitHub repo linked with Netlify in a way any change to the repo would trigger a shower rebuild and deploy to Netlify servers, which allows for a really easy way to create and share Shower presentation without the need to install anything locally.
+-   We should show spinner instead of empty section body
 
-## Advanced
+Of course we have such cases during development. But we'd like to be sure that all that functionality works after the review - in a month, half a year, a year...
 
-### Get your own Shower
+How can we achieve that?
 
-1. Copy Shower in your account via [GitHub](#copy-via-github) or via [CLI](#copy-via-cli)
-2. Install dependencies `npm install` and start it `npm start`.
+## Slide 3 - The Solution
 
-Once you’re done you can build a clean copy of your slides:
+We've found a tool that can help us to solve this problem. Moreover, it can help us not only for testing some functionality, but for its development as well. It names like a tree, Cypress.
 
-    npm run prepare
+If you click on the link to the Cypress site, you'll know that..
 
-And you’ll find your presentation in `prepared` folder with only needed files in it. You can also run `npm run archive` to get the same files in `archive.zip`. But there’s more! You can easily publish your presentation online by running:
+## Slide 4 - Cypress: Some Notes
 
-    npm run publish
+According to official documentation Cypress is JavaScript End to End Testing Framework. I think I should add some notes about this definition.
 
-And you’ll have your slides published to `http://USER.github.io/REPO/`.
+JavaScript means that tests can be written by frontend developers during sprint. To be honest they are pretty simple to write, it's not a rocket science.
 
-#### Copy via GitHub
+End To End Testing is more interesting. There are opportunities to write end to end tests in Cypress. But in my opinion it is pretty difficult task as to add such functionality and to maintain these tests. So we suggest to test frontend only.
 
-1. Open [import page](https://github.com/new/import).
-2. For the repository URL use `https://github.com/shower/shower`.
-3. For the name use any name you want, your presentation name would be the best.
-4. Clone the resulted repository to your computer.
+We do not need to prepare anything new. We already have separate frontend part - FE sandbox (and [Smarthome Contract Details](http://localhost:8090/contract-details/smarthome-contract-details.html) as one of [many pages](http://localhost:8090/) inside of it).
 
-#### Copy via CLI
+We start sandbox locally in 2 minutes, we do not need to build the whole Phoenix. Then we run our tests and get results - feedback is fast.
 
-1. Сlone this repository `git clone --depth=1 git@github.com:shower/shower.git`, (`--depth=1` will make it way faster).
-2. [Create](https://github.com/new) a new blank repository and copy its cloning address `git@github.com:USER/REPO.git`.
-3. Change remote of your local clone to the one you’ve just copied `git remote set-url origin git@github.com:USER/REPO.git`.
-4. Push your local clone to GitHub `git push -u origin master`.
+In the sandbox we have full control over HTML markup and REST responces. Everything is mocked and, for example, new database dump from prod will not affect us. So we do not expect a lot of maintenance for this tests.
 
-## Usage Examples
+As you see we have the same page here as on ST3.
 
-- [Semantic for cynics](https://pepelsbey.net/pres/semantics/en/)
-- [Inhuman UI](https://pepelsbey.net/pres/inhuman-ui/)
-- [My Vanilla CSS](https://pepelsbey.net/pres/vanilla-css/)
-- [I’m in IoT](https://pepelsbey.net/pres/im-in-iot/)
+## Slide 5 - Cypress in Action
 
-## Browser Support
+Let's see how Cypress works. When we open Cypress UI we have a list of written tests. To test everything of course we should run them all. But for presentation purpose I will run only one of them regarding contract data section.
 
-Latest stable versions of Chrome, Edge, Firefox, and Safari are supported.
+As you see
 
-## Contributing
+-   accordion works: here it is closed and here it is open
+-   all data from response is shown
+-   tooltips are shown
+-   we have notification if all data is unavailable
+-   we have another notifications if part of data is unavailable
 
-You’re always welcome to contribute. Fork project, make changes and send it as pull request. But it’s better to file an [issue](https://github.com/shower/shower/issues) with your idea first. Read [contributing rules](CONTRIBUTING.md) for more details.
+Since it is the last test we can not only see the snapshots but actually interact with the page - see tooltips, close the section and so on.
 
-Main contributors in historical order: [pepelsbey](https://github.com/pepelsbey), [jahson](https://github.com/jahson), [miripiruni](https://github.com/miripiruni), [kizu](https://github.com/kizu), [artpolikarpov](https://github.com/artpolikarpov), [tonyganch](https://github.com/tonyganch), [zloylos](https://github.com/zloylos).
+Cypress is already in dev and release/20.2.0.0 branches. So now developers can run these tests every time they need. But will they run the tests?
 
----
-Licensed under [MIT License](LICENSE.md).
+## Slide 6 - Cypress in CI
+
+Probably not. That's why we added a GitLab job to run Cypress tests for every merge request to dev or release branches.
+
+Moreover, it saves artifacts for failed and successed tests:
+
+-   screenshots for failed tests
+-   videos for all tests
+
+I believe that's it. But if you are interested in the subject...
+
+## Slide 7 - Documentation
+
+There are a couple of links.
+
+One is the link to MyWiki page, where we briefly describe our setup of Cypress.
+
+Second one is the link to `README.md` file located in the `cypress` folder
+
+Another one is the link to official Cypress documentation. And I should say it is very well written.
+
+## Slide 8 - Questions
+
+So I believe thats all from me. Do you have any questions?

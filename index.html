@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>Cypress in Phoenix</title>
+    <title>Another way to test FE in Phoenix</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="node_modules/@shower/ribbon/styles/styles.css" />
@@ -27,20 +27,29 @@
             background-color: #e20074;
         }
 
+        .slide .mb0 {
+            margin-bottom: 0;
+        }
+
         b {
             color: #e20074;
+        }
+
+        ul,
+        ol {
+            margin-left: 1em;
         }
     </style>
 </head>
 
 <body class="shower list">
     <header class="caption">
-        <h1>Cypress in Phoenix</h1>
-        <p>Tortuga Team</p>
+        <h1>Another way to test FE in Phoenix</h1>
+        <p>by Team Tortuga</p>
     </header>
 
     <section class="slide" id="first-slide" back>
-        <h2>Cypress in Phoenix</h2>
+        <h2>Another way to test FE in Phoenix</h2>
         <p>by Team Tortuga</p>
         <figure>
             <img class="phoenix" src="pictures/cypress-in-phoenix.png" alt="Cypress in Phoenix" />
@@ -50,7 +59,7 @@
                 margin: 380px 0 0;
                 color: var(--color-grey);
                 text-align: center;
-                font-size: 70px;
+                font-size: 68px;
             }
 
             #first-slide p {
@@ -79,79 +88,106 @@
     </section>
 
     <section class="slide">
-        <h2>What is Cypress?</h2>
-        <img src="pictures/cypress.png" alt="Cypress" style="display: block; margin: 20px auto;" />
-        <p style="text-align: center;">
-            JavaScript End to End Testing Framework
-            <br />
-            <a href="https://www.cypress.io/">https://www.cypress.io/</a>
+        <h2>The Problem</h2>
+        <p class="mb0">Demo: <a href="https://px-st3.telekom.de/kundencenter/vertrags-details-smh?c=VEIwMjcxNjU0MTU4"
+                target="_blank">SmartHome Contract Details</a></p>
+        <p class="mb0">We want to be sure that our FE code works correctly <span class="next"><b>now</b> and
+                <b>over time</b>:</span>
         </p>
-        <p>
-            <span class="next">Q: Do we suggest to substitute all our automation tests with new ones?</span>
-            <br />
-            <span class="next">A: No! We just suggest to use it for testing only <b>Frontend Layer</b></span>
-        </p>
-    </section>
-
-    <section class="slide">
-        <h2>How can we test FE separately?</h2>
-        <p>We should mock everything else! => in Phoenix we have FE Sandbox</p>
-        <p>Demo: <a href="http://localhost:8090/">http://localhost:8090/</a></p>
-        <p style="margin-bottom: 0;">We have full control over data:</p>
-        <ul style="margin-left: 1em;">
-            <li>HTML markup</li>
-            <li>REST responses</li>
+        <ul>
+            <li>accordion works</li>
+            <li>all data from response is shown</li>
+            <li>tooltips are shown when mouse is over some items</li>
+            <li>notification is shown if we don't get data</li>
+            <li>another notification is shown if we have only part of data</li>
+            <li>...</li>
         </ul>
     </section>
 
     <section class="slide">
-        <h2>What can it do? (demo)</h2>
-        <ul style="margin-left: 1em;">
-            <li>check and interact with visible elements</li>
-            <li>check not existing / not visible elements</li>
-            <li>scroll/click/type/...</li>
-            <li>mock REST responses</li>
-            <li>create snapshots</li>
-            <li>print output to the console</li>
-            <li>interact with page</li>
-            <li>check all cases including error ones</li>
+        <h2>The Solution</h2>
+        <p class="mb0">There is a tool that can help us</p>
+        <ul>
+            <li>to test some FE functionality</li>
+            <li class="next">and develop it as well!</li>
         </ul>
-    </section>
-
-    <section class="slide">
-        <h2>Why do we need it?</h2>
-        <p class="next" style="margin-bottom: 0;">
-            Short answer:
-            <span>it increases <b>code quality</b></span>
-        </p>
         <div class="next">
-            <p style="margin-bottom: 0;">Long answer:</p>
-            <ul style="margin-left: 1em;">
-                <li>it helps to work with different scenarios (i.e. errors, timeouts)</li>
-                <li>it increases confidence that new changes won't broke everything</li>
-                <li>it makes easier to understand that something is broken</li>
-                <li>it makes easier to find where something is broken</li>
-            </ul>
+            <img src="pictures/cypress.png" alt="Cypress" style="display: block; margin: 20px auto;" />
+            <p style="text-align: center;"><a href="https://www.cypress.io/" target="_blank">cypress.io</a></p>
         </div>
-        <p class="next">But: will developers run Cypress tests each time when they change code?</p>
+    </section>
+
+    <section class="slide">
+        <h2>Cypress: Some Notes</h2>
+        <p>Cypress = JavaScript End to End Testing Framework</p>
+        <ol>
+            <li>JavaScript => tests can be written by FE developers during sprint</li>
+            <li>
+                End to End => too difficult, we suggest to use it only for FE
+                <ul>
+                    <li>we already have <b>FE Sandbox</b> (and <a
+                            href="http://localhost:8090/contract-details/smarthome-contract-details.html"
+                            target="_blank">Smarthome
+                            Contract Details</a> is just one of <a href="http://localhost:8090/" target="_blank">many
+                            pages</a>
+                        inside of it).</li>
+                    <li>feedback is fast</li>
+                    <li>maintenance is low</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
+    <section class="slide">
+        <h2>Cypress in Action</h2>
+        <p>How does Cypress UI look like?</p>
+        <ul class="next">
+            <li>accordion works <span class="check-mark">&check;</span></li>
+            <li>all data from response is shown <span class="check-mark">&check;</span></li>
+            <li>tooltips are shown when mouse is over some items <span class="check-mark">&check;</span></li>
+            <li>notification is shown if we don't get data <span class="check-mark">&check;</span></li>
+            <li>another notification is shown if we have only part of data <span class="check-mark">&check;</span></li>
+        </ul>
+        <p class="next">Developers can run Cypress tests every time they needed. But will they?</p>
+
+        <style>
+            .check-mark {
+                color: #6ab323;
+                font-size: 30px;
+                font-weight: bold;
+                line-height: 50px;
+            }
+        </style>
     </section>
 
     <section class="slide">
         <h2>Cypress in CI</h2>
-        <p>There is a non-blocking GitLab job to run Cypress tests for <b>merge requests</b> to <b>dev/release</b>
-            branches (release/20.2.0.0 and upper).</p>
-        <p>And it saves artifacts!</p>
-        <p>
-            Demo:
-            <a href="https://gw.phoenix.t-systems.ru/phoenix/frontend/pipelines">
-                https://gw.phoenix.t-systems.ru/phoenix/frontend/pipelines
-            </a>
-        </p>
+        <p>There is a GitLab job to run Cypress tests for <b>merge requests</b> to <b>dev/release</b>
+            branches. Let's take a look on <a
+                href="https://gw.phoenix.t-systems.ru/phoenix/frontend/merge_requests/1614" target="_blank">this merge
+                request</a>.</p>
+        <p class="mb0">This GitLab job saves artifacts:</p>
+        <ul>
+            <li><a href="https://gitlab.t-systems.ru/phoenix/frontend/-/jobs/5428089/artifacts/browse/PhoenixFront/Static/src/main/cypress/screenshots/contract-details/smarthome/section-contract-data.spec.js/"
+                    target="_blank">screenshots</a> for failed tests</li>
+            <li><a href="https://gitlab.t-systems.ru/phoenix/frontend/-/jobs/5428089/artifacts/browse/PhoenixFront/Static/src/main/cypress/videos/contract-details/smarthome/"
+                    target="_blank">videos</a> for all tests</li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Documentation</h2>
+        <ul>
+            <li><a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=1003849327" target="_blank">MyWiki
+                    page</a></li>
+            <li><a href="https://gw.phoenix.t-systems.ru/phoenix/frontend/tree/dev/PhoenixFront/Static/src/main/cypress"
+                    target="_blank">README.md file in the repository</a></li>
+            <li><a href="https://docs.cypress.io/" target="_blank">Official Cypress docs</a></li>
+        </ul>
     </section>
 
     <section class="slide">
         <h2>Questions</h2>
-        <img src="pictures/cypress.png" alt="Cypress" style="display: block; margin: 20px auto;" />
     </section>
 
     <!-- <section id="last-slide" class="slide"
