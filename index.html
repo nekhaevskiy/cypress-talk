@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>Another way to test FE in Phoenix</title>
+    <title>Yet another way to test FE</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="node_modules/@shower/ribbon/styles/styles.css" />
@@ -44,12 +44,12 @@
 
 <body class="shower list">
     <header class="caption">
-        <h1>Another way to test FE in Phoenix</h1>
+        <h1>Yet another way to test FE</h1>
         <p>by Team Tortuga</p>
     </header>
 
     <section class="slide" id="first-slide" back>
-        <h2>Another way to test FE in Phoenix</h2>
+        <h2>Yet another way to test FE</h2>
         <p>by Team Tortuga</p>
         <figure>
             <img class="phoenix" src="pictures/cypress-in-phoenix.png" alt="Cypress in Phoenix" />
@@ -59,7 +59,7 @@
                 margin: 380px 0 0;
                 color: var(--color-grey);
                 text-align: center;
-                font-size: 68px;
+                font-size: 70px;
             }
 
             #first-slide p {
@@ -108,7 +108,7 @@
         <h2>The Solution</h2>
         <p class="mb0">There is a tool that can help us</p>
         <ul>
-            <li>to test some FE functionality</li>
+            <li>to test FE functionality</li>
             <li class="next">and develop it as well!</li>
         </ul>
         <div class="next">
@@ -122,25 +122,25 @@
         <p>Cypress = JavaScript End to End Testing Framework</p>
         <ol>
             <li>JavaScript => tests can be written by FE developers during sprint</li>
-            <li>
-                End to End => too difficult, we suggest to use it only for FE
-                <ul>
-                    <li>we already have <b>FE Sandbox</b> (and <a
-                            href="http://localhost:8090/contract-details/smarthome-contract-details.html"
-                            target="_blank">Smarthome
-                            Contract Details</a> is just one of <a href="http://localhost:8090/" target="_blank">many
-                            pages</a>
-                        inside of it).</li>
-                    <li>feedback is fast</li>
-                    <li>maintenance is low</li>
-                </ul>
-            </li>
+            <li>End to End => too difficult, we suggest to use it only for FE</li>
         </ol>
+        <p class="next">And here you may have a question...</p>
+    </section>
+
+    <section class="slide">
+        <h2>Why Only FE?</h2>
+        <ul>
+            <li>we already have <b>FE Sandbox</b>* => nothing new to create</li>
+            <li>we run tests on local machine => feedback is fast</li>
+            <li>we have full control over data => maintenance is low</li>
+        </ul>
+        <p class="note">* <a href="http://localhost:8090/contract-details/smarthome-contract-details.html"
+                target="_blank">Smarthome Contract Details</a> page is just one of <a href="http://localhost:8090/"
+                target="_blank">many pages</a> inside of FE Sandbox</p>
     </section>
 
     <section class="slide">
         <h2>Cypress in Action</h2>
-        <p>How does Cypress UI look like?</p>
         <ul class="next">
             <li>accordion works <span class="check-mark">&check;</span></li>
             <li>all data from response is shown <span class="check-mark">&check;</span></li>
@@ -161,10 +161,10 @@
     </section>
 
     <section class="slide">
-        <h2>Cypress in CI</h2>
-        <p>There is a GitLab job to run Cypress tests for <b>merge requests</b> to <b>dev/release</b>
-            branches. Let's take a look on <a
-                href="https://gw.phoenix.t-systems.ru/phoenix/frontend/merge_requests/1614" target="_blank">this merge
+        <h2>GitLab Job</h2>
+        <p>There is a job to run Cypress tests for <b>merge requests</b> to <b>dev</b>/<b>release</b>
+            branches. Let's take a look on this <a
+                href="https://gw.phoenix.t-systems.ru/phoenix/frontend/merge_requests/1614" target="_blank">merge
                 request</a>.</p>
         <p class="mb0">This GitLab job saves artifacts:</p>
         <ul>
@@ -191,7 +191,7 @@
     </section>
 
     <!-- <section id="last-slide" class="slide"
-        style="background-image: url('pictures/any-questions.jpg'); background-size: contain;">
+        style="background-image: url('pictures/thank-you.jpg'); background-size: contain;">
         <h2>Thank you for your attention!</h2>
         <style>
             #last-slide h2 {

@@ -41,7 +41,13 @@ According to official documentation Cypress is JavaScript End to End Testing Fra
 
 JavaScript means that tests can be written by frontend developers during sprint. To be honest they are pretty simple to write, it's not a rocket science.
 
-End To End Testing is more interesting. There are opportunities to write end to end tests in Cypress. But in my opinion it is pretty difficult task as to add such functionality and to maintain these tests. So we suggest to test frontend only.
+End To End Testing is more interesting. There are opportunities to write end to end tests in Cypress. But in my opinion it is pretty difficult task to add such functionality and to maintain these tests. So we suggest to test frontend only.
+
+And here you may have a question...
+
+## Slide 5 - Why Only FE?
+
+There several reasons for that.
 
 We do not need to prepare anything new. We already have separate frontend part - FE sandbox (and [Smarthome Contract Details](http://localhost:8090/contract-details/smarthome-contract-details.html) as one of [many pages](http://localhost:8090/) inside of it).
 
@@ -51,9 +57,9 @@ In the sandbox we have full control over HTML markup and REST responces. Everyth
 
 As you see we have the same page here as on ST3.
 
-## Slide 5 - Cypress in Action
+## Slide 6 - Cypress in Action
 
-Let's see how Cypress works. When we open Cypress UI we have a list of written tests. To test everything of course we should run them all. But for presentation purpose I will run only one of them regarding contract data section.
+So we talked a lot about what and why. Let's finaly see how it works. When we open Cypress UI we have a list of written tests. To test everything of course we should run them all. But for presentation purpose I will run only one of them regarding contract data section.
 
 As you see
 
@@ -63,11 +69,9 @@ As you see
 -   we have notification if all data is unavailable
 -   we have another notifications if part of data is unavailable
 
-Since it is the last test we can not only see the snapshots but actually interact with the page - see tooltips, close the section and so on.
+Cypress is already in dev and release/20.2.0.0 branches. So now developers can run these tests every time they need. But will they?
 
-Cypress is already in dev and release/20.2.0.0 branches. So now developers can run these tests every time they need. But will they run the tests?
-
-## Slide 6 - Cypress in CI
+## Slide 7 - GitLab Job
 
 Probably not. That's why we added a GitLab job to run Cypress tests for every merge request to dev or release branches.
 
@@ -78,16 +82,20 @@ Moreover, it saves artifacts for failed and successed tests:
 
 I believe that's it. But if you are interested in the subject...
 
-## Slide 7 - Documentation
+## Slide 8 - Documentation
 
-There are a couple of links.
+There are several links.
 
 One is the link to MyWiki page, where we briefly describe our setup of Cypress.
 
-Second one is the link to `README.md` file located in the `cypress` folder
+Second one is the link to `README.md` file located in the `cypress` folder. It contains pretty much the same information, but closer to the code.
 
-Another one is the link to official Cypress documentation. And I should say it is very well written.
+Last one is the link to official Cypress documentation. And I should say it is very well written.
 
-## Slide 8 - Questions
+## Slide 9 - Questions
 
 So I believe thats all from me. Do you have any questions?
+
+## Slide 10 - Thank you for your attention!
+
+Then thank you for your attention!
