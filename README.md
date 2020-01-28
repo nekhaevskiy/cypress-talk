@@ -1,8 +1,8 @@
-# How can we test frontend in Phoenix?
+# Yet another way to test frontend in Phoenix?
 
 by Team Tortuga
 
-## Slide 1 - How can we test frontend in Phoenix?
+## Slide 1 - Yet another way to test frontend in Phoenix?
 
 I'd like to show you a tool that can help us increase quality of frontend code.
 
@@ -31,7 +31,7 @@ How can we achieve that?
 
 ## Slide 3 - The Solution
 
-We've found a tool that can help us to solve this problem. Moreover, it can help us not only for testing some functionality, but for its development as well. It names like a tree, Cypress.
+We've found a tool that can help us to solve this problem. Moreover, it can help us not only for testing frontend functionality, but for its development as well. It names like a tree, Cypress.
 
 If you click on the link to the Cypress site, you'll know that..
 
@@ -41,25 +41,31 @@ According to official documentation Cypress is JavaScript End to End Testing Fra
 
 JavaScript means that tests can be written by frontend developers during sprint. To be honest they are pretty simple to write, it's not a rocket science.
 
-End To End Testing is more interesting. There are opportunities to write end to end tests in Cypress. But in my opinion it is pretty difficult task to add such functionality and to maintain these tests. So we suggest to test frontend only.
+End To End Testing is more interesting. There are opportunities to write end to end tests in Cypress. But it is pretty difficult task. So we suggest to test frontend only.
 
 And here you may have a question...
 
 ## Slide 5 - Why Only FE?
 
-There several reasons for that.
+There are several reasons for that.
 
-We do not need to prepare anything new. We already have separate frontend part - FE sandbox (and [Smarthome Contract Details](http://localhost:8090/contract-details/smarthome-contract-details.html) as one of [many pages](http://localhost:8090/) inside of it).
+We do not need to prepare anything new. We already have separate frontend part - FE sandbox.
 
-We start sandbox locally in 2 minutes, we do not need to build the whole Phoenix. Then we run our tests and get results - feedback is fast.
+We start sandbox locally in 2 minutes, we do not need to build the whole Phoenix. Then we run our tests and get results - feedback is very fast.
 
 In the sandbox we have full control over HTML markup and REST responces. Everything is mocked and, for example, new database dump from prod will not affect us. So we do not expect a lot of maintenance for this tests.
 
-As you see we have the same page here as on ST3.
+If anyone hasn't seen sandbox yet I will show you briefly. Let's [open it](http://localhost:8090/). As you see we have a lot of pages here, some of them for customer center, some for mobile area. We just need to pick the right one.
+
+In Phoenix to get to the Smarthome Contract Details page I need to open login page, enter login and password, then choose needed contract. And it's not the worst scenario. In sandbox everything is mocked so I can just go to the page directly.
+
+And we have pretty much the same page here as on ST3.
 
 ## Slide 6 - Cypress in Action
 
 So we talked a lot about what and why. Let's finaly see how it works. When we open Cypress UI we have a list of written tests. To test everything of course we should run them all. But for presentation purpose I will run only one of them regarding contract data section.
+
+Firstly we check markup that page loads correctly, section is closed. And after that we check all cases I mentioned previously.
 
 As you see
 
